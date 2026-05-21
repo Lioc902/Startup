@@ -8,26 +8,27 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "db:migrate": "node scripts/migrate.js"
+    "db:migrate": "node scripts/run-migration.mjs"
   },
   "dependencies": {
-    "nuxt": "^4.4.6",
-    "vue": "^3.5.34",
-    "vue-router": "^5.0.7",
+    "@nuxtjs/supabase": "^1.4.6",
     "@nuxtjs/tailwindcss": "^6.12.2",
     "@supabase/supabase-js": "^2.49.4",
-    "@nuxtjs/supabase": "^1.4.6",
-    "vue-draggable-plus": "^0.6.0",
-    "posthog-js": "^1.240.6",
-    "@vueuse/nuxt": "^13.3.0",
     "@vueuse/core": "^13.3.0",
+    "@vueuse/nuxt": "^13.3.0",
+    "dayjs": "^1.11.13",
     "lucide-vue-next": "^0.511.0",
-    "dayjs": "^1.11.13"
+    "nuxt": "^4.4.6",
+    "posthog-js": "^1.240.6",
+    "vue": "^3.5.34",
+    "vue-draggable-plus": "^0.6.0",
+    "vue-router": "^5.0.7"
   },
   "devDependencies": {
     "@nuxt/devtools": "latest",
-    "tailwindcss": "^3.4.17",
     "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.4"
+    "pg": "^8.21.0",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^3.4.17"
   }
 }
