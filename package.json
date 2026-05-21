@@ -1,0 +1,33 @@
+{
+  "name": "startup-crm-omnichannel",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "db:migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "nuxt": "^4.4.6",
+    "vue": "^3.5.34",
+    "vue-router": "^5.0.7",
+    "@nuxtjs/tailwindcss": "^6.12.2",
+    "@supabase/supabase-js": "^2.49.4",
+    "@nuxtjs/supabase": "^1.4.6",
+    "vue-draggable-plus": "^0.6.0",
+    "posthog-js": "^1.240.6",
+    "@vueuse/nuxt": "^13.3.0",
+    "@vueuse/core": "^13.3.0",
+    "lucide-vue-next": "^0.511.0",
+    "dayjs": "^1.11.13"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "latest",
+    "tailwindcss": "^3.4.17",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.4"
+  }
+}

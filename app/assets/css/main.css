@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #0F0F0F;
+    color: #F0F0F0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0F0F0F;
+    min-height: 100vh;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #337418 #161616;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #161616;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #337418;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #5DD62C;
+  }
+}
+
+@layer components {
+  /* Neon Button */
+  .btn-neon {
+    @apply bg-brand-neon text-bg-main font-semibold px-4 py-2 rounded-xl
+           hover:shadow-neon-md hover:bg-opacity-90 transition-all duration-200
+           active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-neon focus:ring-offset-2 focus:ring-offset-bg-main;
+  }
+
+  .btn-neon-outline {
+    @apply border border-brand-dark-green text-brand-neon font-semibold px-4 py-2 rounded-xl
+           hover:bg-brand-dark-green hover:bg-opacity-20 hover:shadow-neon-sm transition-all duration-200
+           active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-neon focus:ring-offset-2 focus:ring-offset-bg-main;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary font-medium px-4 py-2 rounded-xl
+           hover:bg-bg-elevated hover:text-text-primary transition-all duration-200
+           active:scale-95 focus:outline-none;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-bg-card border border-border-subtle rounded-2xl shadow-card;
+  }
+
+  .card-hover {
+    @apply card hover:border-brand-dark-green hover:shadow-card-hover transition-all duration-200 cursor-pointer;
+  }
+
+  /* Input */
+  .input-dark {
+    @apply bg-bg-elevated border border-border-subtle text-text-primary placeholder-text-muted
+           rounded-xl px-4 py-2.5 w-full
+           focus:outline-none focus:border-brand-dark-green focus:ring-1 focus:ring-brand-dark-green
+           transition-all duration-200;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-neon {
+    @apply badge bg-brand-neon bg-opacity-15 text-brand-neon border border-brand-neon border-opacity-30;
+  }
+
+  .badge-warning {
+    @apply badge bg-status-warning bg-opacity-15 text-status-warning border border-status-warning border-opacity-30;
+  }
+
+  .badge-error {
+    @apply badge bg-status-error bg-opacity-15 text-status-error border border-status-error border-opacity-30;
+  }
+
+  .badge-info {
+    @apply badge bg-status-info bg-opacity-15 text-status-info border border-status-info border-opacity-30;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary font-medium text-sm
+           hover:bg-brand-dark-green hover:bg-opacity-20 hover:text-brand-neon
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-brand-dark-green bg-opacity-20 text-brand-neon shadow-neon-sm;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-border-subtle;
+  }
+
+  /* Neon text glow */
+  .text-neon-glow {
+    text-shadow: 0 0 10px rgba(93, 214, 44, 0.6), 0 0 20px rgba(93, 214, 44, 0.3);
+  }
+
+  /* Kanban column */
+  .kanban-col {
+    @apply bg-bg-card border border-border-subtle rounded-2xl p-4 min-h-96 flex flex-col gap-3;
+  }
+
+  .kanban-card {
+    @apply bg-bg-elevated border border-border-subtle rounded-xl p-3
+           hover:border-brand-dark-green hover:shadow-neon-sm transition-all duration-200 cursor-grab active:cursor-grabbing;
+  }
+}
+
+@layer utilities {
+  .text-gradient-neon {
+    background: linear-gradient(135deg, #5DD62C 0%, #337418 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
