@@ -101,32 +101,18 @@ import { EyeIcon, EyeOffIcon, AlertCircleIcon, LoaderIcon } from 'lucide-vue-nex
 definePageMeta({ layout: 'default' })
 
 const supabase = useSupabaseClient()
-const user = useSupabaseUser()
 
 const form = reactive({ email: '', password: '' })
 const loading = ref(false)
 const error = ref('')
 const showPassword = ref(false)
 
-// Redirect if already logged in
-watchEffect(() => {
-  if (user.value) navigateTo('/dashboard')
-})
-
 const handleLogin = async () => {
   loading.value = true
   error.value = ''
-  try {
-    const { error: authError } = await supabase.auth.signInWithPassword({
-      email: form.email,
-      password: form.password,
-    })
-    if (authError) throw authError
-    navigateTo('/dashboard')
-  } catch (err: any) {
-    error.value = err.message || 'Erro ao fazer login. Verifique suas credenciais.'
-  } finally {
-    loading.value = false
-  }
+  // Demo mode: aceita qualquer email/senha
+  await new Promise(r => setTimeout(r, 800))
+  loading.value = false
+  navigateTo('/dashboard')
 }
 </script>

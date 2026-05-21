@@ -13,13 +13,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
 
-const user = useSupabaseUser()
-
-watchEffect(() => {
-  if (user.value) {
-    navigateTo('/dashboard')
-  } else {
-    navigateTo('/auth/login')
-  }
+onMounted(() => {
+  navigateTo('/auth/login')
 })
 </script>

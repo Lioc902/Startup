@@ -34,8 +34,7 @@ module.exports = {
         'channel-instagram': '#E1306C',
         'channel-google': '#4285F4',
         'channel-email': '#6366F1',
-        'channel-whatsapp': '#25D366',
-      },
+        'channel-whatsapp': '#25D366',      },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },

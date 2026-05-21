@@ -136,6 +136,9 @@ import {
   ChevronRightIcon,
   LogOutIcon,
   BarChart3Icon,
+  UsersIcon,
+  DollarSignIcon,
+  MailIcon,
 } from 'lucide-vue-next'
 
 const supabase = useSupabaseClient()
@@ -155,6 +158,7 @@ const navSections = computed(() => [
     items: [
       { to: '/dashboard', label: 'Visão Geral', icon: LayoutDashboardIcon },
       { to: '/dashboard/inbox', label: 'Inbox Omnichannel', icon: MessageSquareIcon, badge: '3' },
+      { to: '/dashboard/whatsapp', label: 'WhatsApp CRM', icon: MessageCircleIcon, badge: '4' },
       { to: '/dashboard/analytics', label: 'Analytics', icon: BarChart3Icon },
     ],
   },
@@ -162,12 +166,20 @@ const navSections = computed(() => [
     label: 'Produto',
     items: [
       { to: '/dashboard/roadmap', label: 'Roadmap', icon: MapIcon },
-      { to: '/dashboard/feedback', label: 'Feedbacks', icon: MessageCircleIcon },
+      { to: '/dashboard/feedback', label: 'Feedbacks', icon: MessageSquareIcon },
     ],
   },
   {
-    label: 'Configurações',
+    label: 'Negócios',
     items: [
+      { to: '/dashboard/financial', label: 'Financeiro', icon: DollarSignIcon },
+      { to: '/dashboard/email-marketing', label: 'E-mail Marketing', icon: MailIcon },
+    ],
+  },
+  {
+    label: 'Administração',
+    items: [
+      { to: '/dashboard/users', label: 'Usuários', icon: UsersIcon },
       { to: '/dashboard/integrations', label: 'Integrações', icon: ZapIcon },
       { to: '/dashboard/settings', label: 'Configurações', icon: SettingsIcon },
     ],

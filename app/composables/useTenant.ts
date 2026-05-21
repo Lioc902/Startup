@@ -2,34 +2,33 @@
  * Composable to get current tenant context
  */
 export const useTenant = () => {
-  const supabase = useSupabaseClient()
-  const user = useSupabaseUser()
+  // Mock data for demo/preview mode
+  const MOCK_TENANT = {
+    id: '00000000-0000-0000-0000-000000000001',
+    name: 'Acme Corp Demo',
+    slug: 'acme-demo',
+    plan: 'growth',
+  }
+  const MOCK_USER = {
+    id: '00000000-0000-0000-0000-000000000002',
+    full_name: 'Lucas Oliveira',
+    email: 'lucas@acme.com',
+    role: 'owner',
+    tenant_id: MOCK_TENANT.id,
+    tenants: MOCK_TENANT,
+  }
 
-  const tenant = useState<any>('tenant', () => null)
-  const currentUser = useState<any>('currentUser', () => null)
+  const tenant = useState<any>('tenant', () => MOCK_TENANT)
+  const currentUser = useState<any>('currentUser', () => MOCK_USER)
   const loading = useState<boolean>('tenantLoading', () => false)
 
   const fetchTenant = async () => {
-    if (!user.value) return
-    loading.value = true
-    try {
-      const { data, error } = await supabase
-        .from('users')
-        .select('*, tenants(*)')
-        .eq('auth_user_id', user.value.id)
-        .single()
-
-      if (error) throw error
-      currentUser.value = data
-      tenant.value = data?.tenants
-    } catch (err) {
-      console.error('Failed to fetch tenant:', err)
-    } finally {
-      loading.value = false
-    }
+    // In demo mode, data is already set
+    tenant.value = MOCK_TENANT
+    currentUser.value = MOCK_USER
   }
 
-  const tenantId = computed(() => tenant.value?.id || null)
+  const tenantId = computed(() => tenant.value?.id || MOCK_TENANT.id)
 
   return {
     tenant,
